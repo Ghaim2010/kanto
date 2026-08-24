@@ -12,4 +12,12 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Deployment target: Vercel (replaces NITRO_PRESET=netlify from netlify.toml).
+  // Emits the Vercel Build Output API under .vercel/output/, which Vercel
+  // picks up automatically on git deployments.
+  // NOTE: inside the Lovable sandbox the wrapper still forces cloudflare-module,
+  // so Lovable previews/publishes are unaffected.
+  nitro: {
+    preset: "vercel",
+  },
 });
